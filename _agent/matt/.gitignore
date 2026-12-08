@@ -1,0 +1,5 @@
+/.agents/skills
+/.claude/skills
+/skills-lock.json
+/project/*
+!/project/.gitignore
