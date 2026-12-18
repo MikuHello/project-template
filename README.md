@@ -6,17 +6,11 @@
 请读取 https://github.com/MikuHello/project-template/blob/main/README.md，按「初始化 project」的步骤配置。
 ```
 
-## 目录结构
-
-本仓库提供 `project/` 模板，查看仓库目录树 `git ls-tree -d -r --name-only HEAD` 了解模板结构。
-
 ## 初始化 project
 
-1. 对齐 `project/` 路径，未指定则询问。
-2. 下载 [模板 ZIP](https://github.com/MikuHello/project-template/archive/refs/heads/main.zip)（不走 clone 防止污染目录），将包内顶层目录的内容解压到 `project/`，只补缺项。
+1. 确认目标目录，未指定时询问。需要 Node.js 20+ 和 npx。
+2. 将[模板 ZIP](https://github.com/MikuHello/project-template/archive/refs/heads/main.zip) 解压到目标目录之外的全新临时目录，进入含 `setup.mjs` 的目录，运行 `node setup.mjs "<目标绝对路径>"`。
+3. 成功后按模板中的 [AGENTS.md](_agent/matt/AGENTS.md) 在目标 `_agent/matt` 同步一次。已有规则不同则提示合并，保留本地修改。
+4. 确认同步成功，且通过 `.claude/skills` 能读取`setup-matt-pocock-skills` 和 `setup-workspace` 的 `SKILL.md`。报告未完成项。
 
-3. 建好目标目录，再按下表建立相对链接。
-
-   | 链接 | 相对目标 |
-   |---|---|
-   | `_agent/matt/.claude/skills` | `../.agents/skills` |
+目录以仓库为准，空目录提交 `.gitkeep`。复用已有目录，保留同名文件，遇到类型或链接冲突时停止。跳过 Git 管理文件、占位文件和根目录的 `setup.mjs`、`README.md`。Claude Code 共用 `.agents/skills`，Windows 无符号链接权限时使用目录联接，移动后需检查联接目标。
